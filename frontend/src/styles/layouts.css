@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Layout Foundation Classes — Three-Column App Shell & Responsive Regions
+   ========================================================================== */
+
+@layer components {
+  /* Centered application viewport */
+  .app-viewport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: var(--layout-viewport-pad);
+    background-color: var(--color-bg-page);
+    overflow: hidden;
+  }
+
+  /* Main white rounded application container */
+  .app-shell {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    max-width: var(--layout-app-max-width);
+    height: 100%;
+    background-color: var(--color-surface-main);
+    border: 1px solid var(--color-border-container);
+    border-radius: var(--radius-app);
+    box-shadow: var(--shadow-app);
+    overflow: hidden;
+  }
+
+  /* Side panels (Left navigation & Right secondary panel) */
+  .panel-left,
+  .panel-right {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: var(--layout-panel-width);
+    height: 100%;
+    padding: var(--space-panel-pad);
+    background-color: var(--color-surface-main);
+    transition: width var(--duration-slow) var(--ease-standard),
+      transform var(--duration-slow) var(--ease-standard),
+      opacity var(--duration-base) var(--ease-standard);
+  }
+
+  .panel-left {
+    border-right: 1px solid var(--color-border);
+  }
+
+  .panel-right {
+    border-left: 1px solid var(--color-border);
+    overflow-y: auto;
+  }
+
+  .panel-collapsed {
+    width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-color: transparent;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Internal panel structure */
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-shrink: 0;
+    margin-bottom: var(--space-3);
+  }
+
+  .panel-controls {
+    flex-shrink: 0;
+    margin-bottom: var(--space-3);
+  }
+
+  .panel-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    gap: var(--space-1);
+  }
+
+  .panel-footer {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: var(--space-1);
+    padding-top: var(--space-3);
+    margin-top: var(--space-2);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .panel-section:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* Center workspace */
+  .workspace-center {
+    position: relative;
+    z-index: var(--z-workspace);
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    background-color: var(--color-surface-main);
+    overflow: hidden;
+  }
+
+  .workspace-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--space-5);
+    overflow: auto;
+  }
+
+  /* Floating slots inside center workspace (do not alter 3-column flow) */
+  .workspace-toolbar-slot {
+    position: absolute;
+    top: var(--space-4);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-floating);
+    pointer-events: auto;
+  }
+
+  .workspace-contextual-slot {
+    position: absolute;
+    z-index: var(--z-contextual);
+    pointer-events: auto;
+  }
+
+  .workspace-bottom-slot {
+    position: absolute;
+    bottom: var(--space-4);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-floating);
+    pointer-events: auto;
+  }
+
+  /* Drawer / Sheet backdrop for mobile & tablet overlays */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-backdrop);
+    background-color: var(--color-backdrop);
+  }
+
+  .panel-drawer-left,
+  .panel-drawer-right {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: var(--z-drawer);
+    width: min(260px, 82vw);
+    padding: var(--space-4);
+    background-color: var(--color-surface-main);
+    box-shadow: var(--shadow-drawer);
+    overflow-y: auto;
+  }
+
+  .panel-drawer-left {
+    left: 0;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .panel-drawer-right {
+    right: 0;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .panel-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-drawer);
+    max-height: 82vh;
+    padding: var(--space-4);
+    background-color: var(--color-surface-main);
+    border-top: 1px solid var(--color-border);
+    border-top-left-radius: var(--radius-floating);
+    border-top-right-radius: var(--radius-floating);
+    box-shadow: var(--shadow-drawer);
+    overflow-y: auto;
+  }
+}
+
+/* Tablet: narrower side panels (768px - 1023px) */
+@media (max-width: 1023px) {
+  .panel-left,
+  .panel-right {
+    width: var(--layout-panel-tablet-width);
+    padding: var(--space-3);
+  }
+
+  .app-viewport {
+    padding: var(--space-3);
+  }
+}
+
+/* Mobile: single main workspace + drawers/sheets (< 768px) */
+@media (max-width: 767px) {
+  .app-viewport {
+    padding: 0;
+  }
+
+  .app-shell {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .panel-left,
+  .panel-right {
+    display: none;
+  }
+
+  .workspace-stage {
+    padding: var(--space-4);
+  }
+
+  .workspace-toolbar-slot {
+    top: var(--space-3);
+    max-width: calc(100% - var(--space-4));
+  }
+
+  .workspace-bottom-slot {
+    bottom: var(--space-3);
+    max-width: calc(100% - var(--space-4));
+  }
+}

@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Common Animations & Micro-Transitions (120-160 ms subtle motion)
+   ========================================================================== */
+
+@keyframes ui-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ui-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ui-float-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ui-toolbar-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-bottom-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-drawer-left-in {
+  from {
+    opacity: 0.6;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ui-drawer-right-in {
+  from {
+    opacity: 0.6;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ui-sheet-bottom-in {
+  from {
+    opacity: 0.6;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-skeleton-pulse {
+  0%,
+  100% {
+    background-color: var(--color-surface-subtle);
+  }
+  50% {
+    background-color: var(--color-surface-hover);
+  }
+}
+
+@keyframes ui-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@layer components {
+  .transition-ui {
+    transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  .transition-ui-fast {
+    transition-property: background-color, border-color, color, opacity, transform;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  .transition-ui-slow {
+    transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+    transition-duration: var(--duration-slow);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  .anim-fade-in {
+    animation: ui-fade-in var(--duration-fast) var(--ease-standard) both;
+  }
+
+  .anim-fade-out {
+    animation: ui-fade-out var(--duration-fast) var(--ease-standard) both;
+  }
+
+  .anim-float-in {
+    animation: ui-float-in var(--duration-base) var(--ease-standard) both;
+  }
+
+  .anim-toolbar-in {
+    animation: ui-toolbar-in var(--duration-base) var(--ease-standard) both;
+  }
+
+  .anim-bottom-in {
+    animation: ui-bottom-in var(--duration-base) var(--ease-standard) both;
+  }
+
+  .anim-drawer-left {
+    animation: ui-drawer-left-in var(--duration-slow) var(--ease-standard) both;
+  }
+
+  .anim-drawer-right {
+    animation: ui-drawer-right-in var(--duration-slow) var(--ease-standard) both;
+  }
+
+  .anim-sheet-bottom {
+    animation: ui-sheet-bottom-in var(--duration-slow) var(--ease-standard) both;
+  }
+
+  .anim-skeleton {
+    animation: ui-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  .anim-spin {
+    animation: ui-spin 0.8s linear infinite;
+  }
+}

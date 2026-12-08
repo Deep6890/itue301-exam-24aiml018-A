@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Design Tokens — Aligned with frontend/design.md
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --color-bg-page: #F0F0F0;
+  --color-surface-main: #FFFFFF;
+  --color-surface-subtle: #F7F7F7;
+  --color-surface-hover: #EEEEEE;
+  --color-surface-selected: #EEEEEE;
+  --color-border: #E7E7E7;
+  --color-border-container: #E8E8E8;
+  --color-text-primary: #171717;
+  --color-text-secondary: #777777;
+  --color-icon-muted: #929292;
+  --color-backdrop: rgba(23, 23, 23, 0.16);
+
+  /* Subtle semantic status tokens (restrained neutral-aligned tones) */
+  --color-danger-text: #B42318;
+  --color-danger-bg: #FEF3F2;
+  --color-danger-border: #FECDCA;
+  --color-success-text: #067647;
+  --color-success-bg: #ECFDF3;
+  --color-success-border: #ABEFC6;
+  --color-warning-text: #B54708;
+  --color-warning-bg: #FFFAEB;
+  --color-warning-border: #FEDF89;
+  --color-info-text: #175CD3;
+  --color-info-bg: #EFF8FF;
+  --color-info-border: #B2DDFF;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-xs: 0.6875rem;   /* 11px */
+  --text-sm: 0.75rem;     /* 12px */
+  --text-base: 0.8125rem; /* 13px */
+  --text-md: 0.875rem;    /* 14px */
+  --text-lg: 0.9375rem;   /* 15px */
+  --text-title: 1rem;     /* 16px */
+
+  /* Spacing scale (4, 8, 12, 16, 24 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-panel-pad: 14px;
+
+  /* Radii */
+  --radius-app: 26px;
+  --radius-floating: 16px;
+  --radius-control: 10px;
+  --radius-row: 9px;
+  --radius-item: 10px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-app: 0 12px 36px rgba(0, 0, 0, 0.045), 0 2px 8px rgba(0, 0, 0, 0.025);
+  --shadow-floating: 0 6px 20px rgba(0, 0, 0, 0.055), 0 1px 4px rgba(0, 0, 0, 0.03);
+  --shadow-drawer: 0 16px 40px rgba(0, 0, 0, 0.1);
+
+  /* Layout dimensions */
+  --layout-panel-width: 220px;
+  --layout-panel-tablet-width: 184px;
+  --layout-row-height: 38px;
+  --layout-control-height: 34px;
+  --layout-viewport-pad: 16px;
+  --layout-app-max-width: 1440px;
+
+  /* Icons */
+  --icon-size-sm: 14px;
+  --icon-size-md: 16px;
+  --icon-size-lg: 18px;
+  --icon-stroke: 1.75;
+
+  /* Motion (120-160 ms) */
+  --duration-fast: 120ms;
+  --duration-base: 140ms;
+  --duration-slow: 160ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Z-index layers */
+  --z-workspace: 1;
+  --z-floating: 20;
+  --z-contextual: 30;
+  --z-popover: 35;
+  --z-backdrop: 40;
+  --z-drawer: 50;
+  --z-modal: 60;
+  --z-tooltip: 70;
+}
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-bg-page: #F0F0F0;
+  --color-surface-main: #FFFFFF;
+  --color-surface-subtle: #F7F7F7;
+  --color-surface-hover: #EEEEEE;
+  --color-surface-selected: #EEEEEE;
+  --color-border-subtle: #E7E7E7;
+  --color-border-container: #E8E8E8;
+  --color-text-primary: #171717;
+  --color-text-secondary: #777777;
+  --color-icon-muted: #929292;
+
+  --radius-app: 26px;
+  --radius-floating: 16px;
+  --radius-control: 10px;
+  --radius-row: 9px;
+  --radius-item: 10px;
+
+  --shadow-app: 0 12px 36px rgba(0, 0, 0, 0.045), 0 2px 8px rgba(0, 0, 0, 0.025);
+  --shadow-floating: 0 6px 20px rgba(0, 0, 0, 0.055), 0 1px 4px rgba(0, 0, 0, 0.03);
+}
