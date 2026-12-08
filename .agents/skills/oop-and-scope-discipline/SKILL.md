@@ -18,17 +18,26 @@ Follow this procedure before and during any implementation task.
 ## 2. Enforce Exact Folder & Subfolder Hierarchy
 - **Frontend**:
   - `frontend/src/styles/` (tokens, base, animations, layouts, components CSS)
-  - `frontend/src/components/<functionality>/` (atomic components)
+  - `frontend/src/components/<functionality>/` (atomic & functional components)
   - `frontend/src/layouts/` (structural shells)
   - `frontend/src/pages/` (page compositions & data ownership)
-  - `frontend/src/classes/` or `services/` / `models/` (OOP logic)
-- **Backend**:
-  - `backend/src/config/` (environment/app configuration classes)
-  - `backend/src/models/` (domain entity/schema classes)
-  - `backend/src/services/` (business logic OOP classes)
-  - `backend/src/controllers/` (request handling OOP classes)
-  - `backend/src/routes/` (route registration wiring controllers)
-  - `backend/src/middleware/` (auth/validation/error handlers)
+  - `frontend/src/context/` (Global authentication state)
+  - `frontend/src/routes/` (Route configuration and protection)
+  - `frontend/src/services/` (Frontend API requests — OOP API/service classes)
+  - `frontend/src/hooks/` (Reusable React hooks)
+  - `frontend/src/utils/` (Small reusable calculations and formatting functions)
+  - `frontend/src/classes/` or `models/` (Client-side OOP helper/model logic)
+- **Backend** (strictly existing `backend/` directories; do not create `services/`, `helpers/`, or `database/`):
+  - `backend/server.js` (server bootstrap: env, DB, middleware, routes, listener, error handlers)
+  - `backend/src/config/` (environment & cache configuration)
+  - `backend/src/db/` (reusable Mongoose connection & seed script)
+  - `backend/src/models/` (Mongoose schemas & validation)
+  - `backend/src/controllers/` (OOP request-handling controller classes)
+  - `backend/src/routes/` (Express route definitions & middleware attachment)
+  - `backend/src/middleware/` (requestLogger, authGuard, authorize, validation, error handler)
+  - `backend/src/events/` (custom `EventEmitter` class & shared instance)
+  - `backend/src/listeners/` (async event listeners)
+  - `backend/src/utils/` (small reusable calculation & generator utilities)
 
 ## 3. Apply OOP Consistently
 - Encapsulate state and behavior in cohesive classes (`class FooService`, `class FooController`, `class ApiClient`, etc.).

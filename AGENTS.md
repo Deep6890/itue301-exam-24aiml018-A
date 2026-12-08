@@ -13,8 +13,13 @@ All work in this repository MUST strictly follow these rules.
   - `frontend/src/components/<functionality>/` — Atomic reusable UI components grouped into subfolders by functionality.
   - `frontend/src/layouts/` — Reusable structural page shells combining components.
   - `frontend/src/pages/` — Top-level pages composing layouts and components and supplying data.
-  - `frontend/src/classes/` (or `services/`, `models/`) — Client-side OOP classes when needed.
-  - `backend/src/` — Backend modules structured into OOP subfolders (`config/`, `models/`, `services/`, `controllers/`, `routes/`, `middleware/`).
+  - `frontend/src/context/` — Global authentication state.
+  - `frontend/src/routes/` — Route configuration and protection.
+  - `frontend/src/services/` — Frontend API requests.
+  - `frontend/src/hooks/` — Reusable React hooks.
+  - `frontend/src/utils/` — Small reusable calculations and formatting functions.
+  - `frontend/src/classes/` (or `models/`) — Client-side OOP classes when needed.
+  - `backend/src/` — Backend modules structured strictly into the existing subfolders (`config/`, `controllers/`, `db/`, `events/`, `listeners/`, `middleware/`, `models/`, `routes/`, `utils/`) with root `backend/server.js`. Do not create alternative directories such as `services/`, `helpers/`, or `database/`.
 - Never place files in ad-hoc locations outside this hierarchy.
 
 ## 3. Object-Oriented Programming (OOP)

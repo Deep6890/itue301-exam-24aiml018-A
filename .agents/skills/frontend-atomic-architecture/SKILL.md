@@ -25,7 +25,16 @@ Follow this procedure for all frontend UI work in `frontend/src/`.
    - Accept `children`, component slots, and structural props from the parent page. Never embed static/hardcoded data in a layout.
 3. **Pages (`frontend/src/pages/`)**:
    - Compose reusable `layouts/` and `components/`.
-   - Fetch or instantiate data (via OOP service/model classes when needed) at the page level and pass it strictly top-down through `Page -> Layout -> Component -> Atomic Component`.
+   - Fetch or instantiate data (via `services/`, `hooks/`, `context/`, `utils/`, or OOP `classes/`) at the page level and pass it strictly top-down through `Page -> Layout -> Component -> Atomic Component`.
+
+## 2b. Frontend Supporting Folders
+Place supporting frontend modules strictly in their designated folders:
+- `frontend/src/context/` — Global authentication state.
+- `frontend/src/routes/` — Route configuration and protection.
+- `frontend/src/services/` — Frontend API requests (never called directly by atomic `components/` or `layouts/`).
+- `frontend/src/hooks/` — Reusable React hooks.
+- `frontend/src/utils/` — Small reusable calculations and formatting functions.
+- `frontend/src/classes/` — Client-side OOP helper/model classes.
 
 ## 3. Validation Checklist
 - [ ] Only files explicitly needed for the current task were created or modified.
