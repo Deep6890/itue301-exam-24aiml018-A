@@ -45,10 +45,17 @@ export function NavBar({
       className={`flex flex-col h-full ${className}`.trim()}
     >
       {brandTitle && (
-        <div className="panel-header">
-          <div className="flex items-center gap-2 min-w-0">
-            {renderNavIcon(brandIcon)}
-            <span className="ui-title truncate">{brandTitle}</span>
+        <div className="panel-header pb-3 border-b border-[var(--color-border)]">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-control)] bg-[var(--color-surface-main)] border border-[var(--color-border)] shadow-[var(--shadow-neu-raised-sm)] shrink-0">
+              {renderNavIcon(brandIcon)}
+            </span>
+            <div className="flex flex-col min-w-0">
+              <span className="ui-title truncate">{brandTitle}</span>
+              <span className="text-[10px] text-[var(--color-text-secondary)] truncate">
+                Clinic Workspace
+              </span>
+            </div>
           </div>
           {role && <Badge label={role} size="sm" variant="neutral" />}
         </div>

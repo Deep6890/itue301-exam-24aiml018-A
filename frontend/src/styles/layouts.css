@@ -26,7 +26,7 @@
     background-color: var(--color-surface-main);
     border: 1px solid var(--color-border-container);
     border-radius: var(--radius-app);
-    box-shadow: var(--shadow-app);
+    box-shadow: var(--shadow-neu-shell);
     overflow: hidden;
   }
 
@@ -39,7 +39,7 @@
     width: var(--layout-panel-width);
     height: 100%;
     padding: var(--space-panel-pad);
-    background-color: var(--color-surface-main);
+    background-color: var(--color-surface-subtle);
     transition: width var(--duration-slow) var(--ease-standard),
       transform var(--duration-slow) var(--ease-standard),
       opacity var(--duration-base) var(--ease-standard);

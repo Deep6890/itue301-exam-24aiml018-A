@@ -1,47 +1,62 @@
 import React from 'react';
-import { Card } from '../display/Card.jsx';
-import { DatePicker } from '../scheduling/DatePicker.jsx';
+import { Calendar } from '../scheduling/Calendar.jsx';
+import { Badge } from '../display/Badge.jsx';
+import { formatDateDDMMYYYY } from '../../utils/appointmentUtils.js';
 
 /**
- * Reusable booking form section for appointment date selection.
- *
- * @param {Object} props
- * @param {string} [props.title='Appointment Date']
- * @param {Date|string|null} props.selectedDate
- * @param {(date: Date|null, dateKey: string) => void} props.onDateChange
- * @param {Date|string|null} [props.minDate]
- * @param {Date|string|null} [props.maxDate]
- * @param {boolean} [props.disablePastDates=true]
- * @param {boolean} [props.disabled=false]
- * @param {string} [props.error]
+ * Guided booking section featuring an inline interactive Calendar.
  */
 export function BookingDateSection({
-  title = 'Appointment Date',
+  title = 'Select Date',
   selectedDate,
   onDateChange,
   minDate,
   maxDate,
   disablePastDates = true,
-  disabled = false,
   error,
 }) {
+  const formattedDate = selectedDate ? formatDateDDMMYYYY(selectedDate) : '';
+
   return (
-    <Card padding="lg" className="flex flex-col gap-3">
-      <h2 className="m-0 text-[14px] font-semibold text-[var(--color-text-primary)]">
-        {title}
-      </h2>
-      <DatePicker
-        label="Date"
-        value={selectedDate}
-        onChange={onDateChange}
+    <div className="flex flex-col gap-2.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="ui-label">{title}</span>
+        {formattedDate && (
+          <Badge label={formattedDate} variant="neutral" size="sm" />
+        )}
+      </div>
+
+      <Calendar
+        selectedDate={selectedDate}
+        onDateChange={onDateChange}
         minDate={minDate}
         maxDate={maxDate}
         disablePastDates={disablePastDates}
-        disabled={disabled}
-        required
-        error={error}
+        fluid
+        ariaLabel={title}
       />
-    </Card>
+
+      <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--color-text-secondary)]">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-text-primary)] inline-block" />
+          <span>Selected</span>
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full border border-[var(--color-icon-muted)] inline-block" />
+          <span>Today</span>
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-border)] inline-block" />
+          <span>Past / Disabled</span>
+        </span>
+      </div>
+
+      {error && (
+        <span role="alert" className="ui-field-error">
+          {error}
+        </span>
+      )}
+    </div>
   );
 }
 

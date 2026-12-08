@@ -1,20 +1,13 @@
 import React from 'react';
-import { Card } from '../display/Card.jsx';
 import { RadioGroup } from '../controls/RadioGroup.jsx';
 
 /**
- * Reusable booking form section for visit type selection.
- *
- * @param {Object} props
- * @param {string} [props.title='Visit Type']
- * @param {Array<{ value: string, label: string, description?: string }>} props.options
- * @param {string|null|undefined} props.value
- * @param {(value: string, option: Object) => void} props.onChange
- * @param {boolean} [props.disabled=false]
- * @param {string} [props.error]
+ * Guided booking section for visit type selection.
  */
 export function BookingVisitTypeSection({
+  stepNumber = '3',
   title = 'Visit Type',
+  subtitle = 'Choose in-person clinic visit or discounted video consultation.',
   options,
   value,
   onChange,
@@ -22,10 +15,16 @@ export function BookingVisitTypeSection({
   error,
 }) {
   return (
-    <Card padding="lg" className="flex flex-col gap-3">
-      <h2 className="m-0 text-[14px] font-semibold text-[var(--color-text-primary)]">
-        {title}
-      </h2>
+    <section className="flex flex-col gap-3">
+      <div className="flex items-center gap-2.5">
+        <span className="ui-step-badge">{stepNumber}</span>
+        <div className="flex flex-col">
+          <h2 className="m-0 text-[14px] font-semibold text-[var(--color-text-primary)]">
+            {title}
+          </h2>
+          {subtitle && <span className="ui-caption">{subtitle}</span>}
+        </div>
+      </div>
       <RadioGroup
         options={options}
         value={value}
@@ -35,7 +34,7 @@ export function BookingVisitTypeSection({
         required
         error={error}
       />
-    </Card>
+    </section>
   );
 }
 

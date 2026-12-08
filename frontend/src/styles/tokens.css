@@ -55,10 +55,15 @@
   --radius-item: 10px;
   --radius-pill: 9999px;
 
-  /* Shadows */
+  /* Shadows & Neumorphic Depth */
   --shadow-app: 0 12px 36px rgba(0, 0, 0, 0.045), 0 2px 8px rgba(0, 0, 0, 0.025);
   --shadow-floating: 0 6px 20px rgba(0, 0, 0, 0.055), 0 1px 4px rgba(0, 0, 0, 0.03);
   --shadow-drawer: 0 16px 40px rgba(0, 0, 0, 0.1);
+  --shadow-neu-shell: -10px -10px 24px rgba(255, 255, 255, 0.78), 12px 16px 34px rgba(23, 23, 23, 0.065);
+  --shadow-neu-raised: -4px -4px 10px rgba(255, 255, 255, 0.92), 4px 6px 14px rgba(23, 23, 23, 0.055);
+  --shadow-neu-raised-sm: -2px -2px 6px rgba(255, 255, 255, 0.9), 2px 3px 8px rgba(23, 23, 23, 0.048);
+  --shadow-neu-inset: inset 2px 2px 5px rgba(23, 23, 23, 0.055), inset -2px -2px 5px rgba(255, 255, 255, 0.9);
+  --shadow-neu-pressed: inset 2px 2px 4px rgba(23, 23, 23, 0.085), inset -1px -1px 3px rgba(255, 255, 255, 0.75);
 
   /* Layout dimensions */
   --layout-panel-width: 220px;

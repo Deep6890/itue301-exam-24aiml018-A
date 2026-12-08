@@ -1,4 +1,6 @@
-import React, { useId } from 'react';
+import React, { useId, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
+import { IconButton } from './IconButton.jsx';
 
 function renderAdornment(icon) {
   if (!icon) return null;
@@ -42,6 +44,7 @@ export function Input({
   autoComplete,
   leadingIcon,
   trailingIcon,
+  showPasswordToggle = true,
   className = '',
   ...rest
 }) {
@@ -49,6 +52,11 @@ export function Input({
   const inputId = id ?? generatedId;
   const errorId = `${inputId}-error`;
   const helperId = `${inputId}-helper`;
+  const [passwordVisible, setPasswordVisible] = useState(false);
+
+  const isPasswordType = type === 'password' && showPasswordToggle;
+  const effectiveType = isPasswordType && passwordVisible ? 'text' : type;
+  const hasTrailing = Boolean(trailingIcon) || isPasswordType;
 
   const describedBy = error ? errorId : helperText ? helperId : undefined;
 
@@ -76,7 +84,7 @@ export function Input({
         <input
           id={inputId}
           name={name}
-          type={type}
+          type={effectiveType}
           value={value ?? ''}
           onChange={handleChange}
           placeholder={placeholder}
@@ -88,16 +96,26 @@ export function Input({
           className={[
             'ui-input',
             leadingIcon ? 'ui-input-has-left' : '',
-            trailingIcon ? 'ui-input-has-right' : '',
+            hasTrailing ? 'ui-input-has-right' : '',
             error ? 'ui-input-error' : '',
           ]
             .filter(Boolean)
             .join(' ')}
           {...rest}
         />
-        {trailingIcon && (
+        {isPasswordType ? (
+          <span className="ui-input-icon-right">
+            <IconButton
+              icon={passwordVisible ? EyeOff : Eye}
+              size="sm"
+              disabled={disabled}
+              ariaLabel={passwordVisible ? 'Hide password' : 'Show password'}
+              onClick={() => setPasswordVisible((prev) => !prev)}
+            />
+          </span>
+        ) : trailingIcon ? (
           <span className="ui-input-icon-right">{renderAdornment(trailingIcon)}</span>
-        )}
+        ) : null}
       </div>
       {error ? (
         <span id={errorId} role="alert" className="ui-field-error">

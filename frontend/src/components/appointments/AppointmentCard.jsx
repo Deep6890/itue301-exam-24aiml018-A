@@ -30,6 +30,7 @@ import {
 export function AppointmentCard({
   appointmentNo,
   doctorName,
+  specialization,
   date,
   timeSlot,
   visitType,
@@ -47,7 +48,7 @@ export function AppointmentCard({
   const formattedFee = formatCurrencyINR(fee);
 
   return (
-    <Card padding="md" className={`flex flex-col gap-3 ${className}`.trim()}>
+    <Card padding="lg" className={`flex flex-col gap-3 ${className}`.trim()}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <span className="ui-chip font-mono text-[var(--color-text-primary)]">
@@ -64,12 +65,19 @@ export function AppointmentCard({
         />
       </div>
 
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 min-w-0">
-          <Stethoscope className="ui-icon ui-icon-sm" aria-hidden="true" />
-          <span className="text-[14px] font-semibold text-[var(--color-text-primary)] truncate">
-            {doctorName}
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start gap-2.5 min-w-0">
+          <span className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-control)] neu-inset shrink-0">
+            <Stethoscope className="ui-icon ui-icon-sm text-[var(--color-text-primary)]" aria-hidden="true" />
           </span>
+          <div className="flex flex-col min-w-0">
+            <span className="text-[14px] font-semibold text-[var(--color-text-primary)] truncate">
+              {doctorName}
+            </span>
+            {specialization && (
+              <span className="ui-caption truncate">{specialization}</span>
+            )}
+          </div>
         </div>
         <span className="text-[14px] font-semibold text-[var(--color-text-primary)] shrink-0">
           {formattedFee || String(fee ?? '')}

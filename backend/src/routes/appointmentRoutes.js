@@ -21,6 +21,13 @@ router.get(
   appointmentController.getMyAppointments
 );
 
+router.get(
+  '/doctor',
+  authGuard,
+  authorize('doctor'),
+  appointmentController.getDoctorAppointments
+);
+
 router.patch(
   '/:id/cancel',
   authGuard,

@@ -1,12 +1,16 @@
+const mongoose = require('mongoose');
 const Doctor = require('../models/Doctor');
+const Appointment = require('../models/Appointment');
 const { cache, CACHE_KEYS } = require('../config/cache');
+const { normalizeAppointmentDate } = require('../utils/appointmentUtils');
 
 /**
- * Handles doctor listing with node-cache and doctor availability updates.
+ * Handles doctor listing with node-cache, slot availability lookup, and availability updates.
  */
 class DoctorController {
   constructor() {
     this.getDoctors = this.getDoctors.bind(this);
+    this.getDoctorAvailability = this.getDoctorAvailability.bind(this);
     this.toggleAvailability = this.toggleAvailability.bind(this);
   }
 
@@ -31,6 +35,59 @@ class DoctorController {
       return res.status(200).json({
         success: true,
         doctors,
+      });
+    } catch (error) {
+      return next(error);
+    }
+  }
+
+  /**
+   * GET /api/v1/doctors/:id/availability?date=YYYY-MM-DD
+   */
+  async getDoctorAvailability(req, res, next) {
+    try {
+      const { id } = req.params;
+      const { date } = req.query;
+
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Valid doctor ID is required.',
+        });
+      }
+
+      const normalizedDate = normalizeAppointmentDate(date);
+      if (!normalizedDate) {
+        return res.status(400).json({
+          success: false,
+          message: 'Valid date query parameter (YYYY-MM-DD) is required.',
+        });
+      }
+
+      const doctor = await Doctor.findById(id).lean();
+      if (!doctor) {
+        return res.status(404).json({
+          success: false,
+          message: 'Doctor not found.',
+        });
+      }
+
+      const bookedAppointments = await Appointment.find({
+        doctorId: id,
+        date: normalizedDate,
+        status: { $ne: 'cancelled' },
+      })
+        .select('timeSlot -_id')
+        .lean();
+
+      const occupiedSlots = bookedAppointments.map((item) => item.timeSlot);
+
+      return res.status(200).json({
+        success: true,
+        doctorId: id,
+        date: normalizedDate.toISOString().slice(0, 10),
+        isAvailable: Boolean(doctor.isAvailable),
+        occupiedSlots,
       });
     } catch (error) {
       return next(error);

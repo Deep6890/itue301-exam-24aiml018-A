@@ -18,6 +18,7 @@ export function TimeSlotGroup({
   slots = [],
   selectedTime,
   onChange,
+  onUnavailableSelect,
   label,
   emptyText,
   disabled = false,
@@ -59,6 +60,7 @@ export function TimeSlotGroup({
               selected={selectedTime === slot.time}
               disabled={disabled || Boolean(slot.disabled)}
               onSelect={(time) => onChange?.(time, slot)}
+              onUnavailableClick={onUnavailableSelect}
             />
           ))}
         </div>

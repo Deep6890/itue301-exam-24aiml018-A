@@ -34,6 +34,7 @@ export function Calendar({
   month = null,
   onMonthChange,
   weekdayLabels = DEFAULT_WEEKDAYS,
+  fluid = false,
   ariaLabel = 'Calendar',
   className = '',
 }) {
@@ -90,7 +91,7 @@ export function Calendar({
     <div
       role="group"
       aria-label={ariaLabel}
-      className={`ui-calendar ${className}`.trim()}
+      className={`ui-calendar ${fluid ? 'ui-calendar-fluid' : ''} ${className}`.trim()}
     >
       <div className="ui-calendar-header">
         <IconButton

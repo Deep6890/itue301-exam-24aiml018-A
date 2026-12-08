@@ -68,7 +68,7 @@ export function AppLayout({
           )}
 
           <div className="workspace-stage panel-scroll !items-stretch !justify-start">
-            <div className="w-full max-w-4xl mx-auto">{children}</div>
+            <div className="w-full max-w-5xl mx-auto">{children}</div>
           </div>
         </main>
 

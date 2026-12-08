@@ -65,6 +65,14 @@ export class ApiClient {
       throw new ApiError(message, response.status, data);
     }
 
+    if (!contentType.includes('application/json')) {
+      throw new ApiError(
+        'Expected JSON response from API server. Ensure the backend is running.',
+        response.status,
+        null
+      );
+    }
+
     return data;
   }
 

@@ -16,6 +16,7 @@ class AppointmentController {
   constructor() {
     this.createAppointment = this.createAppointment.bind(this);
     this.getMyAppointments = this.getMyAppointments.bind(this);
+    this.getDoctorAppointments = this.getDoctorAppointments.bind(this);
     this.cancelAppointment = this.cancelAppointment.bind(this);
     this.updateStatus = this.updateStatus.bind(this);
   }
@@ -96,6 +97,36 @@ class AppointmentController {
       const appointments = records.map((item) => ({
         ...item,
         doctorName: item.doctorId?.name ?? '',
+        specialization: item.doctorId?.specialization ?? '',
+      }));
+
+      return res.status(200).json({
+        success: true,
+        appointments,
+      });
+    } catch (error) {
+      return next(error);
+    }
+  }
+
+  /**
+   * GET /api/v1/appointments/doctor
+   */
+  async getDoctorAppointments(_req, res, next) {
+    try {
+      const records = await Appointment.find()
+        .sort({ date: -1, timeSlot: 1, createdAt: -1 })
+        .populate('patientId', 'name email phone')
+        .populate('doctorId', 'name specialization')
+        .lean();
+
+      const appointments = records.map((item) => ({
+        ...item,
+        patientName: item.patientId?.name ?? '',
+        patientEmail: item.patientId?.email ?? '',
+        patientPhone: item.patientId?.phone ?? '',
+        doctorName: item.doctorId?.name ?? '',
+        specialization: item.doctorId?.specialization ?? '',
       }));
 
       return res.status(200).json({

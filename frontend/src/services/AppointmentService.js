@@ -41,6 +41,30 @@ export class AppointmentService {
       token,
     });
   }
+
+  /**
+   * Retrieves clinic appointments for the Doctor Panel (doctor role required).
+   * @param {string} token
+   * @returns {Promise<any>}
+   */
+  getDoctorAppointments(token) {
+    return this.client.get('/api/v1/appointments/doctor', { token });
+  }
+
+  /**
+   * Advances an appointment to the next allowed status (doctor role required).
+   * @param {string} id
+   * @param {string} status
+   * @param {string} token
+   * @returns {Promise<any>}
+   */
+  updateAppointmentStatus(id, status, token) {
+    return this.client.patch(
+      `/api/v1/appointments/${encodeURIComponent(id)}/status`,
+      { status },
+      { token }
+    );
+  }
 }
 
 export const appointmentService = new AppointmentService();

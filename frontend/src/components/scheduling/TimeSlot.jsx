@@ -2,6 +2,8 @@ import React from 'react';
 
 /**
  * Single selectable time slot primitive. Does not assume availability internally.
+ * When disabled and onUnavailableClick is provided, remains accessible via aria-disabled
+ * so clicking communicates why the slot cannot be selected without selecting it.
  *
  * @param {Object} props
  * @param {string} props.time
@@ -10,6 +12,7 @@ import React from 'react';
  * @param {boolean} [props.selected=false]
  * @param {boolean} [props.disabled=false]
  * @param {(time: string) => void} [props.onSelect]
+ * @param {(time: string, reason?: string) => void} [props.onUnavailableClick]
  * @param {string} [props.ariaLabel]
  * @param {string} [props.className='']
  */
@@ -20,23 +23,32 @@ export function TimeSlot({
   selected = false,
   disabled = false,
   onSelect,
+  onUnavailableClick,
   ariaLabel,
   className = '',
 }) {
   const displayLabel = label ?? time;
 
   const handleClick = () => {
-    if (disabled) return;
+    if (disabled) {
+      onUnavailableClick?.(time, supportingText);
+      return;
+    }
     onSelect?.(time);
   };
 
   return (
     <button
       type="button"
-      disabled={disabled}
-      aria-pressed={selected}
-      aria-label={ariaLabel ?? displayLabel}
-      data-selected={selected ? 'true' : undefined}
+      disabled={disabled && !onUnavailableClick}
+      aria-disabled={disabled || undefined}
+      aria-pressed={disabled ? undefined : selected}
+      aria-label={
+        ariaLabel ??
+        (disabled && supportingText ? `${displayLabel} (${supportingText})` : displayLabel)
+      }
+      data-selected={selected && !disabled ? 'true' : undefined}
+      data-disabled={disabled ? 'true' : undefined}
       onClick={handleClick}
       className={`ui-timeslot ${className}`.trim()}
     >
@@ -44,7 +56,7 @@ export function TimeSlot({
       {supportingText && (
         <span
           className={`text-[11px] font-normal ${
-            selected
+            selected && !disabled
               ? 'text-[var(--color-surface-main)] opacity-80'
               : 'text-[var(--color-text-secondary)]'
           }`.trim()}

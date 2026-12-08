@@ -1,39 +1,64 @@
 import React from 'react';
-import { Card } from '../display/Card.jsx';
+import { Badge } from '../display/Badge.jsx';
 import { TimeSlotGroup } from '../scheduling/TimeSlotGroup.jsx';
+import { LoadingIndicator } from '../feedback/LoadingIndicator.jsx';
+import { ErrorMessage } from '../feedback/ErrorMessage.jsx';
 
 /**
- * Reusable booking form section for selecting an appointment time slot.
- *
- * @param {Object} props
- * @param {string} [props.title='Time Slot']
- * @param {Array<string|Object>} props.slots
- * @param {string|null|undefined} props.selectedTime
- * @param {(time: string, slot: Object) => void} props.onTimeChange
- * @param {boolean} [props.disabled=false]
- * @param {string} [props.error]
+ * Guided booking section displaying doctor-specific and date-specific time-slot availability.
  */
 export function BookingTimeSlotSection({
-  title = 'Time Slot',
-  slots,
+  title = 'Time Slot Availability',
+  slots = [],
   selectedTime,
   onTimeChange,
+  onUnavailableSelect,
+  unavailableFeedback = '',
+  loading = false,
+  error = '',
+  onRetry,
+  statusSummary = null,
   disabled = false,
-  error,
+  fieldError,
 }) {
   return (
-    <Card padding="lg" className="flex flex-col gap-3">
-      <h2 className="m-0 text-[14px] font-semibold text-[var(--color-text-primary)]">
-        {title}
-      </h2>
-      <TimeSlotGroup
-        slots={slots}
-        selectedTime={selectedTime}
-        onChange={onTimeChange}
-        disabled={disabled}
-        error={error}
-      />
-    </Card>
+    <div className="flex flex-col gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="ui-label">{title}</span>
+        {statusSummary && (
+          <Badge
+            label={statusSummary.label}
+            variant={statusSummary.variant ?? 'neutral'}
+            size="sm"
+          />
+        )}
+      </div>
+
+      {loading ? (
+        <div className="p-4 rounded-[var(--radius-floating)] neu-inset flex items-center justify-center min-h-[160px]">
+          <LoadingIndicator label="Checking slot availability..." />
+        </div>
+      ) : error ? (
+        <ErrorMessage message={error} onRetry={onRetry} />
+      ) : (
+        <div className="p-3 rounded-[var(--radius-floating)] bg-[var(--color-surface-subtle)] border border-[var(--color-border)]">
+          <TimeSlotGroup
+            slots={slots}
+            selectedTime={selectedTime}
+            onChange={onTimeChange}
+            onUnavailableSelect={onUnavailableSelect}
+            disabled={disabled}
+            error={fieldError}
+          />
+        </div>
+      )}
+
+      {unavailableFeedback && (
+        <span role="status" className="ui-caption text-[var(--color-warning-text)]">
+          {unavailableFeedback}
+        </span>
+      )}
+    </div>
   );
 }
 
